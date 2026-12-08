@@ -1,6 +1,6 @@
 # Build and install on iPhone
 
-The **Build Mochi Notes for iOS** workflow supports iOS 17 or newer. Choose `unsigned-ipa` to build for an iPhone and sign later, `signed-ipa` for a provisioned Ad Hoc build, or `simulator` for a Mac running iOS Simulator. It does not publish to the App Store.
+The **Build Mochi Notes for iOS** workflow targets iOS 16.0 or newer, including iOS 16.7.16. Choose `unsigned-ipa` to build for an iPhone and sign later, `signed-ipa` for a provisioned Ad Hoc build, or `simulator` for a Mac running iOS Simulator. It does not publish to the App Store.
 
 ## Build without signing secrets
 
@@ -43,4 +43,4 @@ pnpm build
 pnpm exec cap add ios --packagemanager SPM
 ```
 
-Run `cap add ios` only once per working copy; use `pnpm exec cap sync ios` after rebuilding the web app. On macOS, `pnpm exec cap open ios` opens the project in Xcode. For local device builds, set the same deployment target (17.0), icon, bundle ID, and signing team as in CI. Windows can generate and sync the project but cannot perform Xcode archiving or validate Apple signing.
+Run `cap add ios` only once per working copy; use `pnpm exec cap sync ios` after rebuilding the web app. On macOS, `pnpm exec cap open ios` opens the project in Xcode. For local device builds, set the same deployment target (16.0), icon, bundle ID, and signing team as in CI. Windows can generate and sync the project but cannot perform Xcode archiving or validate Apple signing.

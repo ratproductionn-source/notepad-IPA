@@ -32,6 +32,8 @@ jobs:
     # Use the standard Intel runner pool; Xcode cross-compiles for arm64 iPhones.
     runs-on: macos-26-intel
     environment: ${{ inputs.target == 'signed-ipa' && 'ios-signing' || inputs.target == 'simulator' && 'ios-simulator' || 'ios-unsigned' }}
+    env:
+      IOS_DEPLOYMENT_TARGET: "16.0"
     steps:
       - name: Check signed build configuration
         if: inputs.target == 'signed-ipa'
@@ -58,7 +60,7 @@ jobs:
       - name: Apply app icon and minimum supported OS
         run: |
           cp assets/ios-icon.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
-          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/IPHONEOS_DEPLOYMENT_TARGET = 17.0;/g' ios/App/App.xcodeproj/project.pbxproj
+          sed -E -i '' "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = $IOS_DEPLOYMENT_TARGET;/g" ios/App/App.xcodeproj/project.pbxproj
           xcodebuild -version
       - name: Package unsigned device IPA for later signing
         if: inputs.target == 'unsigned-ipa'
@@ -69,12 +71,18 @@ jobs:
           app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/App.app"
           test -x "$app/App"
           xcrun lipo "$app/App" -verify_arch arm64
+          minimum_os="$(/usr/libexec/PlistBuddy -c 'Print MinimumOSVersion' "$app/Info.plist")"
+          if [[ "$minimum_os" != "$IOS_DEPLOYMENT_TARGET" ]]; then
+            echo "::error::Expected iOS $IOS_DEPLOYMENT_TARGET minimum, but the app requires iOS $minimum_os."
+            exit 1
+          fi
           test -s "$app/public/index.html"
           mkdir -p "$RUNNER_TEMP/Payload" output
           ditto "$app" "$RUNNER_TEMP/Payload/App.app"
           ditto -c -k --norsrc --keepParent "$RUNNER_TEMP/Payload" output/MochiNotes-unsigned.ipa
           unzip -tq output/MochiNotes-unsigned.ipa
           echo 'Download MochiNotes-unsigned-ipa. Its IPA must be signed and provisioned before installation on an iPhone.' >> "$GITHUB_STEP_SUMMARY"
+          echo "Minimum iOS version: $minimum_os" >> "$GITHUB_STEP_SUMMARY"
       - name: Build simulator application
         if: inputs.target == 'simulator'
         run: |
