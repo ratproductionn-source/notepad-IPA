@@ -29,7 +29,8 @@ jobs:
 
   ios:
     needs: verify
-    runs-on: macos-26
+    # Use the standard Intel runner pool; Xcode cross-compiles for arm64 iPhones.
+    runs-on: macos-26-intel
     environment: ${{ inputs.target == 'signed-ipa' && 'ios-signing' || inputs.target == 'simulator' && 'ios-simulator' || 'ios-unsigned' }}
     steps:
       - name: Check signed build configuration
@@ -67,6 +68,7 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO build
           app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/App.app"
           test -x "$app/App"
+          xcrun lipo -verify_arch arm64 "$app/App"
           test -s "$app/public/index.html"
           mkdir -p "$RUNNER_TEMP/Payload" output
           ditto "$app" "$RUNNER_TEMP/Payload/App.app"

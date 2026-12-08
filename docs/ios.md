@@ -8,6 +8,8 @@ Open **Actions → Build Mochi Notes for iOS → Run workflow** on `main` and ch
 
 If a previous run reported `Missing distribution certificate`, re-running that job repeats its original workflow and inputs. Start a **new workflow run** to choose a different target.
 
+If GitHub reports `The job was not acquired by Runner`, Xcode did not start. The workflow now uses the standard `macos-26-intel` pool and still builds for arm64 iPhones. Start a **new workflow run** on `main` to use the updated runner; re-running an older attempt keeps its original workflow revision.
+
 ## One-time setup for signed Ad Hoc builds
 
 1. Put the project in your GitHub repository, including `.github/workflows/ios.yml`, `scripts/build-ipa.sh`, `assets/ios-icon.png`, `capacitor.config.json`, and `pnpm-lock.yaml`. The workflow must be on the default branch for the **Run workflow** button to appear. `ios/` is generated from the locked Capacitor template during each build.
