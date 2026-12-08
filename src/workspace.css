@@ -1,0 +1,372 @@
+.mobile-nav {
+  display: none;
+}
+.rich-editor {
+  flex: 1;
+  display: flex;
+}
+.rich-editor .tiptap {
+  width: 100%;
+  min-height: 210px;
+  outline: none;
+  line-height: 1.8;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  padding-bottom: 3rem;
+}
+.tiptap p {
+  margin: 0.55em 0;
+}
+.tiptap h1,
+.tiptap h2,
+.tiptap h3 {
+  font-family: Nunito, "Noto Sans Khmer", sans-serif;
+  line-height: 1.4;
+}
+.tiptap h1 {
+  font-size: 1.5em;
+}
+.tiptap h2 {
+  font-size: 1.3em;
+}
+.tiptap blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+  margin-left: 0;
+}
+.tiptap pre {
+  overflow-x: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+.tiptap ul,
+.tiptap ol {
+  padding-inline-start: 1.5em;
+}
+.tiptap ul[data-type="taskList"] {
+  list-style: none;
+  padding: 0;
+}
+.tiptap li[data-type="taskItem"] {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.tiptap li[data-type="taskItem"] input {
+  accent-color: var(--accent);
+}
+.tiptap li[data-type="taskItem"] div {
+  flex: 1;
+}
+.format-bar button[aria-pressed="true"],
+.command-result.highlighted {
+  background: var(--soft);
+  color: var(--text);
+}
+.app.focus-mode .workspace {
+  display: flex;
+}
+.app.focus-mode .workspace > :not(.editor-area) {
+  display: none;
+}
+.app.focus-mode .editor-area {
+  display: flex;
+  flex: 1;
+}
+.panel-tasks .workspace {
+  grid-template-columns: 220px 1fr;
+}
+.panel-tasks .notes-panel,
+.panel-tasks .editor-area {
+  display: none;
+}
+.panel-tasks .right-panel {
+  display: flex;
+  overflow-y: auto;
+  padding-inline: max(18px, calc((100vw - 820px) / 2));
+}
+.sidebar,
+.right-panel {
+  overflow-y: auto;
+}
+.editor-top .crumb {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.overlay {
+  padding-top: max(15px, 10dvh);
+  padding-bottom: max(15px, env(safe-area-inset-bottom));
+}
+.settings-box,
+.command-box {
+  max-height: 100%;
+  overflow: auto;
+}
+.editor-scroll {
+  min-height: 0;
+}
+.theme-midnight .note-card:hover {
+  background: var(--soft);
+}
+.ink-trigger {
+  position: relative;
+}
+.ink-trigger i {
+  position: absolute;
+  width: 17px;
+  height: 3px;
+  bottom: 3px;
+  border-radius: 3px;
+}
+.ink-dialog {
+  width: min(325px, calc(100vw - 32px));
+  padding: 20px;
+  max-height: 85dvh;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 12px 44px #302b3d30;
+}
+.ink-dialog::backdrop {
+  background: #23182f55;
+}
+.ink-dialog header,
+.ink-dialog footer,
+.ink-fields {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ink-dialog h2 {
+  font:
+    750 19px Nunito,
+    sans-serif;
+  margin: 0;
+}
+.ink-dialog .ink-swatches {
+  display: flex;
+  gap: 6px;
+  margin: 18px 0;
+}
+.ink-dialog .ink-swatches button {
+  flex: 1;
+  height: 36px;
+  width: auto;
+  border-radius: 10px;
+  color: white;
+}
+.ink-swatches button[aria-pressed="true"] {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.ink-fields {
+  margin: 10px 0;
+  font-size: 13px;
+}
+.ink-fields input {
+  width: 100px;
+  height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+}
+.ink-fields input[type="color"] {
+  cursor: pointer;
+  padding: 2px;
+}
+.ink-fields input[aria-invalid="true"] {
+  border-color: #be365a;
+}
+.ink-dialog footer {
+  margin-top: 16px;
+}
+.ink-dialog footer button {
+  width: auto;
+  height: 40px;
+  padding: 0 12px;
+}
+.ink-dialog footer [type="submit"] {
+  background: var(--soft);
+  color: var(--text);
+  font-weight: 700;
+}
+.ink-dialog footer button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ink-dialog[open] {
+    animation: arrive 180ms ease-out;
+  }
+  .ink-swatches button:hover {
+    transform: translateY(-2px);
+  }
+  .format-bar button:active {
+    transform: scale(0.94);
+  }
+  .task-row.done .checkbox svg {
+    animation: check-in 200ms ease-out;
+  }
+  @keyframes check-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .command-box,
+  .settings-box,
+  .rich-editor {
+    animation: arrive 160ms ease-out both;
+  }
+  .note-card,
+  .nav-item,
+  .theme-option,
+  .format-bar button,
+  .icon-btn,
+  .new-note,
+  .checkbox {
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      border-color 140ms ease,
+      transform 140ms ease;
+  }
+  .new-note:active,
+  .theme-option:active {
+    transform: scale(0.98);
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-track i {
+    transition: none;
+  }
+}
+@media (max-width: 760px), (max-height: 500px) and (pointer: coarse) {
+  body {
+    min-height: 0;
+  }
+  .app {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .titlebar {
+    height: 49px;
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .saved {
+    margin: 0;
+    font-size: 10px;
+  }
+  .mobile-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .workspace,
+  .panel-tasks .workspace {
+    display: flex;
+    overflow: hidden;
+  }
+  .workspace > * {
+    display: none;
+    width: 100%;
+    border: 0;
+  }
+  .panel-menu .sidebar,
+  .panel-notes .notes-panel,
+  .panel-editor .editor-area,
+  .panel-tasks .right-panel {
+    display: flex;
+  }
+  .panel-tasks .right-panel {
+    padding: 16px;
+  }
+  .sidebar {
+    overflow-y: auto;
+  }
+  .sidebar > * {
+    flex-shrink: 0;
+  }
+  .nav-item,
+  .new-note,
+  .search-button,
+  .task-row,
+  .add-folder,
+  .task-add {
+    min-height: 44px;
+  }
+  .mobile-nav,
+  .icon-btn {
+    min-width: 40px;
+    min-height: 42px;
+  }
+  .editor-top {
+    padding: 0 8px;
+  }
+  .editor-top .crumb {
+    display: none;
+  }
+  .back-link {
+    border: 0;
+    background: transparent;
+    color: var(--text);
+  }
+  .paper {
+    padding: 0 16px;
+    margin: 16px auto 0;
+    min-height: calc(100% - 16px);
+  }
+  .title-input {
+    font-size: 25px;
+  }
+  .rich-editor .tiptap,
+  .app input:not(.title-input) {
+    font-size: 16px;
+  }
+  .format-bar {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .format-bar button {
+    width: 40px;
+    height: 44px;
+  }
+  .format-bar .word-count {
+    padding: 4px;
+  }
+  .command-hint {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px;
+  }
+  .task-add input {
+    min-width: 0;
+  }
+  .list-foot {
+    padding-bottom: 10px;
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+test-results/
+playwright-report/
+ios/
+*.p12
+*.mobileprovision
+*.ipa
+.env
+.env.*
