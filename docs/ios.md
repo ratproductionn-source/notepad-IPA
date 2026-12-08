@@ -1,8 +1,14 @@
 # Build and install on iPhone
 
-The **Build Mochi Notes for iOS** workflow can produce either a signed **Ad Hoc IPA** for registered iPhones running iOS 17 or newer, or a Simulator application. It does not publish to the App Store. The simulator option needs no signing credentials and cannot be installed on a phone.
+The **Build Mochi Notes for iOS** workflow supports iOS 17 or newer. Choose `unsigned-ipa` to build for an iPhone and sign later, `signed-ipa` for a provisioned Ad Hoc build, or `simulator` for a Mac running iOS Simulator. It does not publish to the App Store.
 
-## One-time setup
+## Build without signing secrets
+
+Open **Actions → Build Mochi Notes for iOS → Run workflow** on `main` and choose `unsigned-ipa`. Download **MochiNotes-unsigned-ipa** from the completed run and extract `MochiNotes-unsigned.ipa`. This contains a Release build for physical devices. It needs a valid Apple signature and provisioning profile before iOS can install it. To get an installable IPA directly from GitHub, use the signed build setup below.
+
+If a previous run reported `Missing distribution certificate`, re-running that job repeats its original workflow and inputs. Start a **new workflow run** to choose a different target.
+
+## One-time setup for signed Ad Hoc builds
 
 1. Put the project in your GitHub repository, including `.github/workflows/ios.yml`, `scripts/build-ipa.sh`, `assets/ios-icon.png`, `capacitor.config.json`, and `pnpm-lock.yaml`. The workflow must be on the default branch for the **Run workflow** button to appear. `ios/` is generated from the locked Capacitor template during each build.
 2. For a physical iPhone, use an Apple Developer Program team. Register an explicit App ID that you own and set `appId` in `capacitor.config.json` to that identifier. Keep it stable for subsequent updates.
